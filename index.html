@@ -3,27 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <link rel="stylesheet" href="./styles.css">
   <title>Document</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="container">
-    <h1>Tip Calculator</h1>
-    <p>Enter the bill amount and tip percentage to calculate the total.</p>
-    <label for="bill">Bill amount</label>
-    <input type="number" id="bill">
-    <br>
-    <label for="tip">Tip percentage</label>
-    <input type="number" id="tip">
-    <br>
-    <button id="calculate">Calculate</button>
-    <br>
-    <label for="total">Total</label>
-    <span id="total"></span>
+    <h1>💰 Weekly Budget Tracker</h1>
+    <div class="budget-container">
+      <p class="budget text">Your Budget</p>
+      <div class="budget-info">
+        <span class="budgetAmount">Weekly Budget:</span>
+        <span id="weeklyBudgetValue">$---</span>
+      </div>
+    </div>
 
+    <div class="expense-container">
+      <p class="expense text">Your Spending</p>
+      <div class="expense-info">
+        <span class="expense-category">🍕 Food:</span>
+        <span id="foodSpent">$---</span>
+      </div>
+      <div class="expense-info">
+        <span class="expense-category">🎮 Entertainment:</span>
+        <span id="entertainmentSpent">$---</span>
+      </div>
+      <div class="expense-info">
+        <span class="expense-category">🚇 Transportation:</span>
+        <span id="transportationSpent">$---</span>
+      </div>
+      <div class="expense-info">
+        <span class="expense-category">🛍️ Shopping:</span>
+        <span id="shoppingSpent">$---</span>
+      </div>
+    </div>
 
+    <div class="result-container">
+      <span class="totalSpent">Total Spent:</span>
+      <span id="totalSpent">$---</span>
+    </div>
+
+    <div class="remaining">Money Remaining:</div>
+    <p id="moneyRemaining">$---</p>
   </div>
   
- <script src="./practice.js"></script>
+  <script src="practice.js"></script>
 </body>
 </html>

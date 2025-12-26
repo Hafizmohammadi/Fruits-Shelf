@@ -1,14 +1,17 @@
 
-const btnE1 = document.getElementById("calculate");
-const billInput = document.getElementById("bill");
-const tipInput = document.getElementById("tip");
-const totalSpan = document.getElementById("total");
+const weeklyBudget = 200;
+const foodSpent = 50;
+const entertainmentSpent = 30;
+const transportationSpent = 40;
+const shoppingSpent = 20;
+const totalSpent = foodSpent + entertainmentSpent + transportationSpent + shoppingSpent;
+const remainingBudget = weeklyBudget - totalSpent;
 
-function calculateTotal() {
-  const billValue = billInput.value;
-  const tipValue = tipInput.value;
-  const totalValue = billValue * (1 + tipValue / 100);
-  totalSpan.innerText = totalValue.toFixed(2);
-}
+document.getElementById("weeklyBudgetValue").textContent = `$${weeklyBudget}`;
+document.getElementById("foodSpent").textContent = `$${foodSpent}`;
+document.getElementById("entertainmentSpent").textContent = `$${entertainmentSpent}`;
+document.getElementById("transportationSpent").textContent = `$${transportationSpent}`;
+document.getElementById("shoppingSpent").textContent = `$${shoppingSpent}`;
 
-btnE1.addEventListener("click", calculateTotal);
+document.getElementById("totalSpent").textContent = `$${totalSpent}`;
+document.getElementById("moneyRemaining").textContent = `$${remainingBudget}`;
