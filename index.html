@@ -8,44 +8,61 @@
 </head>
 <body>
   <div class="container">
-    <h1>💰 Weekly Budget Tracker</h1>
-    <div class="budget-container">
-      <p class="budget text">Your Budget</p>
-      <div class="budget-info">
-        <span class="budgetAmount">Weekly Budget:</span>
-        <span id="weeklyBudgetValue">$---</span>
+    <h1>🎯 Username Generator</h1>
+    <div class="info-card">
+      <h2>📝 Your Information</h2>
+      <div class="info">
+        <span class="span">FULL NAME</span>
+        <span id="fullName">---</span>
+      </div>
+      <div class="info">
+        <span class="span">BIRTH YEAR</span>
+        <span id="birthYear">---</span>
+      </div>
+      <div class="info">
+        <span class="span">FAVORITE NUMBER</span>
+        <span id="favoriteNumber">---</span>
       </div>
     </div>
 
-    <div class="expense-container">
-      <p class="expense text">Your Spending</p>
-      <div class="expense-info">
-        <span class="expense-category">🍕 Food:</span>
-        <span id="foodSpent">$---</span>
+    <div class="result">
+      <span id="result">---</span>
+    </div>
+
+    <div class="result-card">
+      <h2>✨ Generated Usernames</h2>
+      <div class="info">
+        <span class="span">USERNAME STYLE 1 (CAMELCASE)</span>
+        <span id="username1">---</span>
       </div>
-      <div class="expense-info">
-        <span class="expense-category">🎮 Entertainment:</span>
-        <span id="entertainmentSpent">$---</span>
+      <div class="info">
+        <span class="span">USERNAME STYLE 2 (LOWERCASE + YEAR)</span>
+        <span id="username2">---</span>
       </div>
-      <div class="expense-info">
-        <span class="expense-category">🚇 Transportation:</span>
-        <span id="transportationSpent">$---</span>
+      <div class="info">
+        <span class="span">USERNAME STYLE 3 (UPPERCASE + NUMBER)</span>
+        <span id="username3">---</span>
       </div>
-      <div class="expense-info">
-        <span class="expense-category">🛍️ Shopping:</span>
-        <span id="shoppingSpent">$---</span>
+      <div class="info">
+        <span class="span">EMAIL ADDRESS</span>
+        <span id="email">---</span>
       </div>
     </div>
 
-    <div class="result-container">
-      <span class="totalSpent">Total Spent:</span>
-      <span id="totalSpent">$---</span>
+    <div class="stats-card">
+      <div>
+        <p id="characters">0</p>
+        <p>Characters in username 1</p>
+      </div>
+      <div>
+        <p id="name-length">0</p>
+        <p>Total Name Length</p>
+      </div>
     </div>
-
-    <div class="remaining">Money Remaining:</div>
-    <p id="moneyRemaining">$---</p>
   </div>
   
+
+
   <script src="practice.js"></script>
 </body>
 </html>
