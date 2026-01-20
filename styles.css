@@ -1,51 +1,102 @@
-
 html {
-  background: #018DED url(https://unsplash.it/1500/1000?image=881&blur=5);
-  background-size: cover;
+  box-sizing: border-box;
+  background: #ffc600;
   font-family: "helvetica neue";
-  text-align: center;
-  font-size: 10px;
+  font-size: 20px;
+  font-weight: 200;
 }
 
 body {
   margin: 0;
-  font-size: 2rem;
-  display: flex;
-  flex: 1;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+.panels {
   min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+}
+
+.panel {
+  background: #6b0f9c;
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.1);
+  color: white;
+  text-align: center;
+  align-items: center;
+
+  transition:
+    font-size 0.7s cubic-bezier(0.61, -0.19, 0.7, -0.11),
+    flex 0.7s cubic-bezier(0.61, -0.19, 0.7, -0.11),
+    background 0.2s;
+
+  font-size: 20px;
+  background-size: cover;
+  flex: 1;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel1 {
+  background-image: url(https://images.unsplash.com/photo-1768637831592-0f167a7771f8?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+}
+.panel2 {
+  background-image: url(https://media.istockphoto.com/id/154232673/photo/blue-ridge-parkway-scenic-landscape-appalachian-mountains-ridges-sunset-layers.jpg?s=2048x2048&w=is&k=20&c=B0A3SkRXrbeioPPcYfTIo7J8sdMREjzTX80xew8Hbew=);
+}
+.panel3 {
+  background-image: url(https://images.unsplash.com/photo-1465188162913-8fb5709d6d57?ixlib=rb-0.3.5&q=80&fm=jpg&crop=faces&cs=tinysrgb&w=1500&h=1500&fit=crop&s=967e8a713a4e395260793fc8c802901d);
+}
+.panel4 {
+  background-image: url(https://images.unsplash.com/photo-1433086966358-54859d0ed716?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+}
+.panel5 {
+  background-image: url(https://images.unsplash.com/photo-1631053745647-9f1b26006375?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+}
+
+.panel > * {
+  margin: 0;
+  width: 100%;
+  transition: transform 0.5s;
+  flex: 1 0 auto;
+  display: flex;
+  justify-content: center;
   align-items: center;
 }
 
-.clock {
-  width: 30rem;
-  height: 30rem;
-  border: 20px solid white;
-  border-radius: 50%;
-  margin:  50px auto;
-  position: relative;
-  padding: 2rem;
-  box-shadow:
-    0 0 0 4px rgba(0, 0, 0, 0.1),
-    inset 0 0 0 3px #EFEFEF,
-    inset 0 0 10px black,
-    0 0 10px rgba(0, 0, 0, 0.2);
+.panel > *:first-child {
+  transform: translateY(-100%);
+}
+.panel.open-active > *:first-child {
+  transform: translateY(0);
+}
+.panel > *:last-child {
+  transform: translateY(100%);
+}
+.panel.open-active > *:last-child {
+  transform: translateY(0);
 }
 
-.clock-face {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform: translateY(-3px);
-  transform: rotate(90deg);
-  transition: all 0.05s;
-  transition-timing-function: cubic-bezier(0.1, 2.7, 0.58, 1);
+.panel p {
+  text-decoration: uppercase;
+  font-family: "Amatic SC", cursive;
+  text-shadow:
+    0 0 4px rgba(0, 0, 0, 0.72),
+    0 0 14px rgba(0, 0, 0, 0.45);
+  font-size: 2em;
 }
 
-.hand {
-  width: 50%;
-  height: 6px;
-  background: black;
-  position: absolute;
-  top: 50%;
-  transform-origin: 100%;
+.panel.open {
+  flex: 5;
+  font-size: 40px;
+}
+
+@media only screen and (max-width: 600px) {
+  .panel p {
+    font-size: 1em;
+  }
 }
