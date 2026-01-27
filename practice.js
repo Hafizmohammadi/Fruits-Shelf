@@ -1,39 +1,30 @@
-const endpoint =
-  "https://gist.githubusercontent.com/Miserlou/c5cd8364bf9b2420bb29/raw/2bf258763cdddd704f8ffd3ea9a3e81d25e2c6f6/cities.json";
+let num1 = 8;
+let num2 = 3;
 
-const cities = [];
-fetch(endpoint)
-  .then((blob) => blob.json())
-  .then((data) => cities.push(...data));
+document.getElementById("num1-el").textContent = num1;
+document.getElementById("num2-el").textContent = num2;
 
-function findMatches(wordTMatch, cities) {
-  return cities.filter((place) => {
-    const regex = new RegExp(wordTMatch, "gi");
-    return place.city.match(regex) || place.state.match(regex);
-  });
+function add() {
+  const sum = num1 + num2;
+  document.getElementById("sum-el").textContent = "Sum: " + sum;
 }
 
-function numberWithCommas(x) {
-  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+function subtract() {
+  const difference = num1 - num2;
+  document.getElementById("sum-el").textContent = "Difference: " + difference;
 }
 
-function displayMatches() {
-  const matchArray = findMatches(this.value, cities);
-  const html = matchArray.map(place => {
-    const regex = new RegExp(this.value, "gi");
-    const cityName = place.city.replace(regex, `<span class="hl">${this.value}</span>`);
-    const stateName = place.state.replace(regex, `<span class="hl">${this.value}</span>`);
-    return `<li>
-      <span class="name">${cityName}, ${stateName}</span>
-      <span class="population">${numberWithCommas(place.population)}</span>
-    </li>`;
-  }).join("");
-  suggestions.innerHTML = html;
+function multiply() {
+  const product = num1 * num2;
+  document.getElementById("sum-el").textContent = "Product: " + product;
 }
 
+function divide() {
+  const quotient = num1 / num2;
+  document.getElementById("sum-el").textContent = "Quotient: " + quotient;
+}
 
-const searchInput = document.querySelector(".search");
-const suggestions = document.querySelector(".suggestions");
-
-searchInput.addEventListener("change", displayMatches);
-searchInput.addEventListener("keyup", displayMatches);
+document.getElementById("addBtn").addEventListener("click", add);
+document.getElementById("subtractBtn").addEventListener("click", subtract);
+document.getElementById("multiplyBtn").addEventListener("click", multiply);
+document.getElementById("divideBtn").addEventListener("click", divide);
