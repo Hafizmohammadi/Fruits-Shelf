@@ -1,30 +1,65 @@
-let num1 = 8;
-let num2 = 3;
 
-document.getElementById("num1-el").textContent = num1;
-document.getElementById("num2-el").textContent = num2;
-
-function add() {
-  const sum = num1 + num2;
-  document.getElementById("sum-el").textContent = "Sum: " + sum;
+let player = {
+  name: "Hafiz",
+  chips: 145,
 }
 
-function subtract() {
-  const difference = num1 - num2;
-  document.getElementById("sum-el").textContent = "Difference: " + difference;
+let cards = [];
+let sum = 0;
+let hasBlackjack = false;
+let isAlive = true;
+let message = "";
+let messageEl = document.getElementById("message");
+let sumEl = document.getElementById("sum");
+let cardEl = document.getElementById("cards");
+
+let playerEl = document.getElementById("player-el");
+playerEl.textContent = player.name + ": $" + player.chips;
+
+function getRandomCard() {
+  let randomNumber = Math.floor(Math.random() * 13) + 1;
+  if (randomNumber > 10) {
+    return 10;
+  } else if (randomNumber === 1) {
+    return 11;
+  } else {
+    return randomNumber;
+  }
 }
 
-function multiply() {
-  const product = num1 * num2;
-  document.getElementById("sum-el").textContent = "Product: " + product;
+function startGame() {
+  isAlive = true;
+  let firstCard = getRandomCard();
+  let secondCard = getRandomCard();
+  cards = [firstCard, secondCard];
+  sum = firstCard + secondCard;
+  renderGame();
 }
 
-function divide() {
-  const quotient = num1 / num2;
-  document.getElementById("sum-el").textContent = "Quotient: " + quotient;
+function renderGame() {
+  cardEl.textContent = "Cards: ";
+  for (let i = 0; i < cards.length; i++) {
+    cardEl.textContent += cards[i] + " ";
+  }
+  sumEl.textContent = "Sum: " + sum;
+  if (sum < 21) {
+    message = "Do you want to draw a new card?";
+  } else if (sum === 21) {
+    message = "Wohoo! You've got Blackjack!";
+    hasBlackjack = true;
+  } else {
+    message = "You're out of the game!";
+    isAlive = false;
+  }
+  messageEl.textContent = message;
 }
 
-document.getElementById("addBtn").addEventListener("click", add);
-document.getElementById("subtractBtn").addEventListener("click", subtract);
-document.getElementById("multiplyBtn").addEventListener("click", multiply);
-document.getElementById("divideBtn").addEventListener("click", divide);
+function newCard() {
+  if (isAlive === true && hasBlackjack === false) {
+    let card = getRandomCard();
+    sum += card;
+    cards.push(card);
+    renderGame();
+  }
+}
+
