@@ -1,136 +1,27 @@
-/* intial reset */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Orbitron", sans-serif;
-}
 
-/* Full-page centered background image with fixed position and white text for contrast */
+
 body {
-  background-image: url(./resources/RNG_3.webp);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  background-attachment: fixed;
-  height: 100vh;
+  box-sizing: border-box;
   display: flex;
+  flex-direction: column;
+  gap: 10px;
   justify-content: center;
   align-items: center;
-  color: #ffffff;
+  margin: 30px;
+  background-color: rgb(45, 171, 167);
 }
 
-/* Centered container with max-width for content */
-.container {
-  text-align: center;
-  width: 90%;
-  max-width: 600px;
+.apple-shelf {
+  background-color: rgb(240, 194, 77);
+  width: 200px;
+  height: 30px;
+  border-radius: 10px;
 }
 
-/* Large, styled header with neon glow effect */
-.header {
-  font-size: 3.5rem;
-  margin-bottom: 30px;
-  color: #00f260;
-  text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
-  letter-spacing: 2px;
-}
 
-/* Button with gradient, glow, and hover effects */
-.generate-button {
-  background: linear-gradient(135deg, #00f260, #0575e6);
-  border: 3px solid #00f260;
-  color: #ffffff;
-  padding: 15px 40px;
-  border-radius: 50px;
-  font-size: 1.5rem;
-  cursor: pointer;
-  box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-  text-transform: uppercase;
-}
-
-.generate-button:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 30px rgba(0, 255, 255, 1);
-}
-
-/* Styled display area for generated ideas */
-.idea-display {
-  margin-top: 30px;
-  padding: 20px;
-  background: rgba(0, 0, 0, 0.7);
-  border-radius: 15px;
-  box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
-  font-size: 1.25rem;
-  min-height: 80px;
-  border: 2px solid #00f260;
-  color: #00f260;
-  letter-spacing: 1px;
-}
-
-/* Media query adjustments for tablets */
-@media (min-width: 768px) {
-  body {
-    background-size: cover;
-    background-position: center;
-  }
-
-  .container {
-    width: 70%;
-  }
-
-  .header {
-    font-size: 4rem;
-  }
-
-  .generate-button {
-    font-size: 1.8rem;
-  }
-
-  .idea-display {
-    font-size: 1.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  body {
-    background-size: cover;
-    background-position: center;
-  }
-
-  .container {
-    width: 50%;
-  }
-
-  .header {
-    font-size: 4.5rem;
-  }
-
-  .generate-button {
-    font-size: 2rem;
-  }
-
-  .idea-display {
-    font-size: 1.75rem;
-  }
-}
-
-/* Pulse animation for button on hover */
-.generate-button:hover {
-  animation: pulse 1s infinite;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-  100% {
-    transform: scale(1);
-  }
+.orange-shelf {
+  background-color: rgb(255, 165, 0);
+  width: 200px;
+  height: 30px;
+  border-radius: 10px;
 }
